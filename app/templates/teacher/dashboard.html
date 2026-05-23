@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Teacher Dashboard{% endblock %}
+{% block content %}
+<h1>Welcome, {{ current_user.name }}</h1>
+{% if not face_available %}
+<div class="alert alert-warning">Face recognition is unavailable on this machine. Use manual attendance checkboxes.</div>
+{% endif %}
+<h3 class="mt-4">Your Subjects</h3>
+{% if subjects %}
+<ul class="list-group mb-4">
+{% for s in subjects %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+        {{ s.name }} <span class="text-muted">{{ s.department.name }}</span>
+        <a href="{{ url_for('teacher.take_attendance', subject_id=s.id) }}" class="btn btn-sm btn-primary">Take Attendance</a>
+    </li>
+{% endfor %}
+</ul>
+{% else %}
+<p class="text-muted">No subjects assigned. Ask admin to assign subjects to you.</p>
+{% endif %}
+<h3>Recent Sessions</h3>
+<ul class="list-group">
+{% for sess in sessions %}
+    <li class="list-group-item">{{ sess.subject.name }} — {{ sess.session_date }}</li>
+{% else %}
+    <li class="list-group-item text-muted">No sessions yet.</li>
+{% endfor %}
+</ul>
+{% endblock %}

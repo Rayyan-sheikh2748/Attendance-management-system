@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Subjects{% endblock %}
+{% block content %}
+<h1>Subjects</h1>
+<a href="{{ url_for('admin.dashboard') }}" class="btn btn-link ps-0">← Dashboard</a>
+<form method="post" class="card card-body my-3">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="row g-2">
+        <div class="col-md-4"><input name="name" class="form-control" placeholder="Subject name" required></div>
+        <div class="col-md-3">
+            <select name="department_id" class="form-select" required>
+                <option value="">Department</option>
+                {% for d in departments %}<option value="{{ d.id }}">{{ d.name }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select name="teacher_id" class="form-select">
+                <option value="">Teacher (optional)</option>
+                {% for t in teachers %}<option value="{{ t.id }}">{{ t.name }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2"><button class="btn btn-primary w-100" type="submit">Add</button></div>
+    </div>
+</form>
+<table class="table table-striped">
+    <thead><tr><th>Subject</th><th>Department</th><th>Teacher</th></tr></thead>
+    <tbody>
+    {% for s in subjects %}
+        <tr>
+            <td>{{ s.name }}</td>
+            <td>{{ s.department.name }}</td>
+            <td>{{ s.teacher.name if s.teacher else '—' }}</td>
+        </tr>
+    {% else %}
+        <tr><td colspan="3" class="text-muted">No subjects yet.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

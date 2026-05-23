@@ -1,0 +1,19 @@
+flask
+flask-sqlalchemy
+mysql-connector-python
+opencv-python
+# Optional: requires Visual C++ build tools on Windows (see README)
+# face-recognition
+pandas
+numpy
+flask-login
+flask-bcrypt
+flask-cors
+tqdm
+reportlab
+openpyxl
+xhtml2pdf
+flask-wtf
+python-dotenv
+gunicorn
+waitress

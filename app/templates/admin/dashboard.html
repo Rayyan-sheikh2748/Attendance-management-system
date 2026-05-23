@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h1>Admin Dashboard</h1>
+<div class="row g-3 my-3">
+    <div class="col-md-3"><div class="card"><div class="card-body"><h5>{{ stats.departments }}</h5><p class="mb-0">Departments</p></div></div></div>
+    <div class="col-md-3"><div class="card"><div class="card-body"><h5>{{ stats.teachers }}</h5><p class="mb-0">Teachers</p></div></div></div>
+    <div class="col-md-3"><div class="card"><div class="card-body"><h5>{{ stats.students }}</h5><p class="mb-0">Students</p></div></div></div>
+    <div class="col-md-3"><div class="card"><div class="card-body"><h5>{{ stats.subjects }}</h5><p class="mb-0">Subjects</p></div></div></div>
+</div>
+<div class="list-group">
+    <a href="{{ url_for('admin.departments') }}" class="list-group-item list-group-item-action">Manage Departments</a>
+    <a href="{{ url_for('admin.teachers') }}" class="list-group-item list-group-item-action">Manage Teachers</a>
+    <a href="{{ url_for('admin.students') }}" class="list-group-item list-group-item-action">Manage Students</a>
+    <a href="{{ url_for('admin.subjects') }}" class="list-group-item list-group-item-action">Manage Subjects</a>
+</div>
+{% endblock %}
